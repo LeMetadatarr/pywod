@@ -1,0 +1,30 @@
+from pywod._clean import (
+    clean_wikitext,
+    first_or_none,
+    normalize,
+    strip_html,
+    strip_ud_brackets,
+)
+
+
+def test_normalize_collapses_whitespace():
+    assert normalize("  a\t b\n c ") == "a b c"
+
+
+def test_strip_html_unescapes_and_drops_tags():
+    assert strip_html("<p>a &amp; <em>b</em></p>") == "a & b"
+
+
+def test_strip_ud_brackets():
+    assert strip_ud_brackets("An [armpit] [enthusiast].") == "An armpit enthusiast."
+
+
+def test_clean_wikitext_links_and_templates():
+    out = clean_wikitext("An [[extensive]] {{lb|en|informal}} [[list#Noun|list]].")
+    assert "[[" not in out and "{{" not in out
+    assert "extensive" in out and "list" in out
+
+
+def test_first_or_none():
+    assert first_or_none("  ") is None
+    assert first_or_none("x") == "x"

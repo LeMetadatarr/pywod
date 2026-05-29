@@ -1,0 +1,80 @@
+"""Offline provider tests — each parser is fed a recorded fixture."""
+import json
+
+from pywod.providers import (
+    free_dictionary,
+    merriam_webster,
+    transparent,
+    urban_dictionary,
+    wiktionary,
+    wordnik,
+)
+
+
+def test_merriam_webster(merriam_rss):
+    w = merriam_webster.parse(merriam_rss)
+    assert w.word
+    assert w.language == "en"
+    assert w.source == "merriam_webster"
+    assert w.ipa  # respelling between backslashes
+    assert w.part_of_speech  # an <em>pos</em>
+    assert w.definition
+    # the bullet header (word / respelling / pos) is stripped from the gloss
+    assert not w.definition.startswith(w.word)
+    assert "\\" not in w.definition
+    assert w.source_url and w.source_url.startswith("https://")
+
+
+def test_free_dictionary(free_dictionary_rss):
+    w = free_dictionary.parse(free_dictionary_rss, "en")
+    assert w.word
+    assert w.language == "en"
+    assert w.source == "free_dictionary"
+    assert w.definition
+    # description carries "Definition: (pos) ..." and "Usage: ..."
+    assert w.part_of_speech
+    assert w.example
+
+
+def test_transparent(transparent_es_xml):
+    w = transparent.parse(transparent_es_xml, "es")
+    assert w.word == "asistir a"
+    assert w.language == "es"
+    assert w.source == "transparent"
+    assert w.part_of_speech == "verb"
+    assert w.translation == "to attend"
+    assert w.example  # the foreign-language phrase
+    assert w.date == "2026-05-29"  # MM-DD-YYYY normalised to ISO
+
+
+def test_wiktionary(wiktionary_wikitext):
+    w = wiktionary.parse(wiktionary_wikitext)
+    assert w.word
+    assert w.language == "en"
+    assert w.source == "wiktionary"
+    assert w.definition
+    # no leftover wikitext markup
+    assert "[[" not in w.definition and "{{" not in w.definition
+
+
+def test_urban_dictionary(urban_dictionary_html):
+    w = urban_dictionary.parse(urban_dictionary_html)
+    assert w.word == "Pitpig"
+    assert w.language == "en"
+    assert w.source == "urban_dictionary"
+    assert w.definition
+    # cross-link [brackets] stripped from the meaning
+    assert "[" not in w.definition
+    assert "defid=" in w.source_url
+
+
+def test_wordnik(wordnik_json):
+    w = wordnik.parse(json.loads(wordnik_json))
+    assert w.word == "ebullient"
+    assert w.language == "en"
+    assert w.source == "wordnik"
+    assert w.part_of_speech == "adjective"
+    assert w.definition
+    assert w.example
+    assert w.etymology
+    assert w.date == "2026-05-29"

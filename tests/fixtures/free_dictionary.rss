@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet type="text/xsl" href="viewrss.xsl"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Word of the Day</title>
+		<description>Word of the Day is a free service of TheFreeDictionary.com</description>
+		<link>https://www.thefreedictionary.com</link>
+		<atom:link href="http://www.thefreedictionary.com/_/WoD/rss.aspx?type=" rel="self" type="application/rss+xml" />
+		<language>en-us</language>
+		<copyright>Farlex, Inc.</copyright>
+		<lastBuildDate>Fri, 29 May 2026 05:00:00 GMT</lastBuildDate>
+		<ttl>360</ttl>
+		<image>
+			<title>Word of the Day</title>
+			<link>https://www.thefreedictionary.com</link>
+			<url>http://img.tfd.com/modules/thm_wod.png</url>
+			<width>120</width>
+			<height>60</height>
+		</image>
+		
+				<item>
+					<pubDate>Fri, 29 May 2026 05:00:00 GMT</pubDate>
+					<title>dramaturgy</title>
+					<link>https://www.thefreedictionary.com/dramaturgy</link>
+					<guid>https://www.thefreedictionary.com/dramaturgy</guid>
+					<description><![CDATA[Definition: (noun) The art of writing and producing plays.<br/>
+					Synonyms: <a href="https://www.freethesaurus.com/dramatics">dramatics</a>, <a href="https://www.freethesaurus.com/theater">theater</a>.<br/>
+					Usage: I know that you plan to become a novelist, but your dialogue is so sharp and witty that you may want to consider dramaturgy.
+					]]></description>
+				</item>
+				<item>
+					<pubDate>Thu, 28 May 2026 05:00:00 GMT</pubDate>
+					<title>brigand</title>
+					<link>https://www.thefreedictionary.com/brigand</link>
+					<guid>https://www.thefreedictionary.com/brigand</guid>
+					<description><![CDATA[Definition: (noun) An armed thief who is (usually) a member of a band.<br/>
+					Synonyms: <a href="https://www.freethesaurus.com/bandit">bandit</a>.<br/>
+					Usage: You looked more like a brigand than an honest man, with your beard six inches, and your hair a foot long.
+					]]></description>
+				</item>
+				<item>
+					<pubDate>Wed, 27 May 2026 05:00:00 GMT</pubDate>
+					<title>inactivate</title>
+					<link>https://www.thefreedictionary.com/inactivate</link>
+					<guid>https://www.thefreedictionary.com/inactivate</guid>
+					<description><![CDATA[Definition: (verb) Release from military service or remove from the active list of military service.<br/>
+					Synonyms: <a href="https://www.freethesaurus.com/demobilize">demobilize</a>.<br/>
+					Usage: My leg injury was so severe that my superior officer was forced to inactivate me.
+					]]></description>
+				</item>
+	</channel>
+</rss>

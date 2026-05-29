@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pywod"
+dynamic = ["version"]
+description = "Multi-language Word-of-the-Day aggregator client (pluggable providers)"
+license = { text = "Apache-2.0" }
+authors = [{ name = "JarbasAi", email = "jarbasai@mailfence.com" }]
+requires-python = ">=3.8"
+dependencies = [
+    "requests",
+    "unblock_requests",
+]
+
+[project.optional-dependencies]
+stealth = ["curl-cffi"]
+wiktionary = ["pywiktionary"]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/TigreGotico/pywod"
+
+[tool.setuptools.dynamic]
+version = { attr = "pywod.version.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["pywod*"]
+
+[tool.pytest.ini_options]
+markers = ["live: hits a live Word-of-the-Day source (network required)"]
