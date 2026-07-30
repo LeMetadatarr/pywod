@@ -1,14 +1,14 @@
 # Transport
 
-Every HTTP request `pywod` makes — RSS feeds, the Transparent widget XML, the
-Wiktionary API, the Urban Dictionary homepage, the Wordnik JSON API — travels
-through `pywod.Transport`, a thin wrapper over the org
-`unblock_requests.CloudflareSession` (a drop-in `requests.Session` subclass that
-handles anti-bot challenges).
+Every HTTP request `pywod` makes travels through `pywod.Transport`. This
+includes RSS feeds, the Transparent widget XML, the Wiktionary API, the Urban
+Dictionary homepage, and the Wordnik JSON API. `Transport` is a thin wrapper
+over the org `unblock_requests.CloudflareSession`, a drop-in
+`requests.Session` subclass that handles anti-bot challenges.
 
 ## Modes
 
-| mode | behaviour |
+| mode | behavior |
 | --- | --- |
 | `curl_cffi` *(default)* | live fetch with Chrome TLS impersonation when the `stealth` extra is installed, else plain `requests` |
 | `requests` | live fetch with plain `requests` |
@@ -17,7 +17,7 @@ handles anti-bot challenges).
 
 ## Configure
 
-Constructor kwargs win over environment variables:
+Constructor arguments win over environment variables:
 
 ```python
 from pywod import Transport, word_of_the_day
@@ -42,4 +42,8 @@ Environment fallbacks (prefix `PYWOD_`):
 PYWOD_TRANSPORT=requests python -c "import pywod; print(pywod.word_of_the_day('es').word)"
 ```
 
-A shared `default_transport()` is used when no `transport=` is passed.
+`default_transport()` returns a shared transport when no `transport=` argument
+is passed.
+
+---
+[← Providers](providers.md) · [Home](../README.md) · [Dataset →](dataset.md)
