@@ -1,7 +1,7 @@
 # Quickstart
 
-`pywod` fetches *today's* word of the day for a language from a pluggable set of
-public sources and normalises each into a single `WordOfTheDay`.
+`pywod` fetches *today's* word of the day for a language from a pluggable set
+of public sources and normalizes each result into one `WordOfTheDay` object.
 
 ## Install
 
@@ -24,9 +24,9 @@ print(en.ipa)                         # 'KOH-hort'
 print(en.definition)
 ```
 
-`word_of_the_day(lang, source=None)` auto-selects the first provider (in
-preference order) that covers `lang` and is available, trying the next on
-failure. Pass `source=` to force one.
+`word_of_the_day(lang, source=None)` auto-selects the first provider, in
+preference order, that covers `lang` and is available. It tries the next
+provider on failure. Pass `source=` to force one provider.
 
 ## A non-English language
 
@@ -37,8 +37,9 @@ print(es.example)                     # 'Mi hijo asiste a la universidad.'
 print(es.date)                        # '2026-05-29'
 ```
 
-Transparent Language is the multilingual backbone (100+ languages); it pairs the
-foreign `word` with its English `translation` and an `example` sentence.
+Transparent Language is the multilingual backbone. It covers 100+ languages
+and pairs the foreign `word` with its English `translation` and an `example`
+sentence.
 
 ## A specific source
 
@@ -58,8 +59,11 @@ pywod.sources_for("fr")       # providers that cover French -> ['transparent']
 
 ## Next
 
-- [api.md](api.md) — every function signature and model field
-- [providers.md](providers.md) — each source and the fields it populates
-- [transport.md](transport.md) — transport modes / anti-bot / Wayback
-- [dataset.md](dataset.md) — the accumulating multilingual corpus
-- [extending.md](extending.md) — add your own provider
+- [api.md](api.md): every function signature and model field
+- [providers.md](providers.md): each source and the fields it populates
+- [transport.md](transport.md): transport modes, anti-bot handling, and Wayback
+- [dataset.md](dataset.md): the accumulating multilingual corpus
+- [extending.md](extending.md): add a new provider
+
+---
+[Home](../README.md) · [API →](api.md)

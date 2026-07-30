@@ -1,9 +1,6 @@
 # pywod
 
-Multi-language **Word-of-the-Day** aggregator client. One call returns today's
-featured word for a language, fetched from one of several public, no-key
-sources, each wrapped as a pluggable **provider** and normalised into a single
-`WordOfTheDay` dataclass.
+`pywod` is a multi-language Word-of-the-Day client. One call returns today's featured word for a language. The word comes from one of several public, no-key sources. Each source is a pluggable **provider**, and every result normalizes to one `WordOfTheDay` dataclass.
 
 ## Providers
 
@@ -49,12 +46,13 @@ pywod.available_languages()  # ['ar', 'cs', 'da', 'de', 'el', 'en', 'es', 'fr', 
 pywod.sources_for("es")      # ['transparent']
 ```
 
-Every record is a [`WordOfTheDay`](docs/api.md) with `to_dict()`.
+Every record is a [`WordOfTheDay`](docs/api.md) with a `to_dict()` method.
 
-## Accumulating corpus
+## Accumulating a corpus
 
-Run daily over a set of languages to grow a multilingual WOD corpus — one row
-per `(source, lang, date, word)`, de-duplicated, HF-loadable:
+Run `pywod` daily over a set of languages to grow a multilingual
+Word-of-the-Day corpus. One row per `(source, lang, date, word)`, de-duplicated
+and loadable directly by Hugging Face `datasets`:
 
 ```python
 from pywod import dataset
@@ -65,16 +63,26 @@ See [docs/dataset.md](docs/dataset.md).
 
 ## Transport
 
-All HTTP goes through `pywod.Transport`, a wrapper over the org
-[`unblock_requests.CloudflareSession`](docs/transport.md) (curl_cffi TLS
-impersonation, FlareSolverr, or Wayback fallback). Configure via constructor
-kwargs or `PYWOD_*` environment variables.
+All HTTP requests go through `pywod.Transport`, a wrapper over the org
+[`unblock_requests`](https://github.com/TigreGotico/unblock_requests) package's
+`CloudflareSession` (curl_cffi TLS impersonation, FlareSolverr, or Wayback
+fallback). Configure it with constructor arguments or `PYWOD_*` environment
+variables. See [docs/transport.md](docs/transport.md).
+
+## Related projects
+
+- [TigreGotico/unblock_requests](https://github.com/TigreGotico/unblock_requests): the anti-bot HTTP session `pywod.Transport` wraps.
+- [TigreGotico/pywiktionary](https://github.com/TigreGotico/pywiktionary): optional wikitext cleaner used by the `wiktionary` provider.
 
 ## Docs
 
 - [docs/quickstart.md](docs/quickstart.md)
-- [docs/api.md](docs/api.md) — exact signatures and model fields
-- [docs/providers.md](docs/providers.md) — each source and what it returns
+- [docs/api.md](docs/api.md): exact signatures and model fields
+- [docs/providers.md](docs/providers.md): each source and what it returns
 - [docs/transport.md](docs/transport.md)
 - [docs/dataset.md](docs/dataset.md)
-- [docs/extending.md](docs/extending.md) — write a new provider
+- [docs/extending.md](docs/extending.md): write a new provider
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).

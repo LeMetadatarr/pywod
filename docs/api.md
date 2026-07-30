@@ -6,17 +6,17 @@
 word_of_the_day(lang: str = "en", source: str | None = None, *,
                 transport: Transport | None = None) -> WordOfTheDay
 ```
-Today's word for `lang`. With `source` set, defers to that provider; otherwise
-auto-selects the first covering, available provider (preference order), trying
-the next on failure. Raises `LookupError` if no provider covers `lang`, or
-`RuntimeError` if every covering provider failed.
+Today's word for `lang`. With `source` set, the call defers to that provider.
+Otherwise it auto-selects the first covering, available provider in preference
+order, and tries the next on failure. It raises `LookupError` if no provider
+covers `lang`, or `RuntimeError` if every covering provider failed.
 
 ```python
 get_from(source: str, lang: str = "en", *,
          transport: Transport | None = None) -> WordOfTheDay
 ```
-Today's word from the named `source`. Raises `KeyError` for an unknown source;
-propagates the provider's own errors.
+Today's word from the named `source`. It raises `KeyError` for an unknown
+source, and propagates the provider's own errors.
 
 ```python
 list_sources() -> list[str]            # registered provider ids, preference order
@@ -26,15 +26,15 @@ sources_for(lang: str) -> list[str]    # providers covering lang, preference ord
 
 ## Model: `WordOfTheDay`
 
-A dataclass; `to_dict()` returns a JSON-serialisable dict with `None` fields
+A dataclass. `to_dict()` returns a JSON-serializable dict with `None` fields
 dropped.
 
 | field | type | notes |
 | --- | --- | --- |
 | `word` | `str` | the featured headword (in `language`) |
 | `language` | `str` | language code (`"en"`, `"es"`, `"pt"`, …) |
-| `part_of_speech` | `str \| None` | normalised POS (`"noun"`, `"verb"`, …) |
-| `definition` | `str \| None` | the gloss / meaning, plain text |
+| `part_of_speech` | `str \| None` | normalized POS (`"noun"`, `"verb"`, …) |
+| `definition` | `str \| None` | the gloss or meaning, plain text |
 | `example` | `str \| None` | an example sentence |
 | `ipa` | `str \| None` | pronunciation (IPA or respelling) |
 | `etymology` | `str \| None` | origin note |
@@ -72,3 +72,6 @@ registry() -> dict[str, type]  # {id: class}
 get_provider_class(id) -> type
 ```
 See [extending.md](extending.md).
+
+---
+[← Quickstart](quickstart.md) · [Home](../README.md) · [Providers →](providers.md)
