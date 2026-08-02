@@ -21,7 +21,7 @@ wiktionary = ["pywiktionary"]
 test = ["pytest"]
 
 [project.urls]
-Homepage = "https://github.com/TigreGotico/pywod"
+Homepage = "https://github.com/LeMetadatarr/pywod"
 
 [tool.setuptools.dynamic]
 version = { attr = "pywod.version.__version__" }

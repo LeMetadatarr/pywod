@@ -64,15 +64,15 @@ See [docs/dataset.md](docs/dataset.md).
 ## Transport
 
 All HTTP requests go through `pywod.Transport`, a wrapper over the org
-[`unblock_requests`](https://github.com/TigreGotico/unblock_requests) package's
+[`unblock_requests`](https://github.com/LeMetadatarr/unblock_requests) package's
 `CloudflareSession` (curl_cffi TLS impersonation, FlareSolverr, or Wayback
 fallback). Configure it with constructor arguments or `PYWOD_*` environment
 variables. See [docs/transport.md](docs/transport.md).
 
 ## Related projects
 
-- [TigreGotico/unblock_requests](https://github.com/TigreGotico/unblock_requests): the anti-bot HTTP session `pywod.Transport` wraps.
-- [TigreGotico/pywiktionary](https://github.com/TigreGotico/pywiktionary): optional wikitext cleaner used by the `wiktionary` provider.
+- [LeMetadatarr/unblock_requests](https://github.com/LeMetadatarr/unblock_requests): the anti-bot HTTP session `pywod.Transport` wraps.
+- [LeMetadatarr/pywiktionary](https://github.com/LeMetadatarr/pywiktionary): optional wikitext cleaner used by the `wiktionary` provider.
 
 ## Docs
 
