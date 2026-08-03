@@ -23,6 +23,9 @@ def test_merriam_webster(merriam_rss):
     assert not w.definition.startswith(w.word)
     assert "\\" not in w.definition
     assert w.source_url and w.source_url.startswith("https://")
+    # the RSS item's <pubDate> is parsed into an ISO date (regression: used to
+    # be left None, breaking the dataset's (source, lang, date, word) id)
+    assert w.date == "2026-05-29"
 
 
 def test_free_dictionary(free_dictionary_rss):
@@ -34,6 +37,9 @@ def test_free_dictionary(free_dictionary_rss):
     # description carries "Definition: (pos) ..." and "Usage: ..."
     assert w.part_of_speech
     assert w.example
+    # the RSS item's <pubDate> is parsed into an ISO date (regression: used to
+    # be left None, breaking the dataset's (source, lang, date, word) id)
+    assert w.date == "2026-05-29"
 
 
 def test_transparent(transparent_es_xml):
@@ -66,6 +72,19 @@ def test_urban_dictionary(urban_dictionary_html):
     # cross-link [brackets] stripped from the meaning
     assert "[" not in w.definition
     assert "defid=" in w.source_url
+
+
+def test_wiktionary_nongloss_definition_kept(wiktionary_nongloss_wikitext):
+    # {{non-gloss|...}} wraps free-text glosses (idioms, phrases, taxonomic
+    # names); its content is the definition itself and must survive cleanup
+    # (regression: the fallback template-stripper used to delete it wholesale,
+    # leaving definition=None).
+    w = wiktionary.parse(wiktionary_nongloss_wikitext)
+    assert w.word == "new year, new me"
+    assert w.part_of_speech == "phrase"
+    assert w.definition
+    assert "non-gloss" not in w.definition
+    assert "intention" in w.definition
 
 
 def test_wordnik(wordnik_json):

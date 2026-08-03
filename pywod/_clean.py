@@ -59,6 +59,11 @@ def clean_wikitext(text: str) -> str:
     except Exception:
         pass
     # minimal fallback
+    # {{non-gloss|...}} (and its {{n-g|...}} alias) wraps free-text glosses that
+    # aren't a normal dictionary sense (idioms, taxonomic names, interjections);
+    # its content *is* the definition, so keep it instead of dropping it with
+    # the other templates below.
+    text = re.sub(r"\{\{(?:non-gloss|n-g)\|([^{}]*)\}\}", r"\1", text, flags=re.I)
     text = re.sub(r"\{\{[^{}]*\}\}", "", text)
     text = re.sub(r"\[\[([^\]|]+)\|([^\]]+)\]\]", r"\2", text)
     text = re.sub(r"\[\[([^\]]+)\]\]", r"\1", text)

@@ -8,6 +8,7 @@ avoids pulling a full XML parser into the dependency set.
 from __future__ import annotations
 
 import re
+from email.utils import parsedate_to_datetime
 from typing import Optional
 
 _ITEM = re.compile(r"<item\b[^>]*>(.*?)</item>", re.S | re.I)
@@ -42,3 +43,18 @@ def doc_text(xml: str, tag: str) -> Optional[str]:
     """Return the text of the first ``<tag>`` anywhere in *xml*, or ``None``."""
     val = item_text(xml, tag)
     return val or None
+
+
+def pub_date(fragment: str) -> Optional[str]:
+    """Return the RSS ``<pubDate>`` of *fragment* as an ISO ``YYYY-MM-DD`` date.
+
+    RSS2 ``pubDate`` is RFC 2822 (e.g. ``"Fri, 29 May 2026 01:00:01 -0400"``).
+    Returns ``None`` when the tag is missing or unparseable.
+    """
+    raw = item_text(fragment, "pubDate")
+    if not raw:
+        return None
+    try:
+        return parsedate_to_datetime(raw).date().isoformat()
+    except (TypeError, ValueError):
+        return None
