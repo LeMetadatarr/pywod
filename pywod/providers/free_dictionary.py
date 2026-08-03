@@ -17,7 +17,7 @@ import re
 from pywod._clean import first_or_none, strip_html
 from pywod.models import WordOfTheDay
 from pywod.providers.base import Provider, register
-from pywod.providers.feed import first_item, item_text
+from pywod.providers.feed import first_item, item_text, pub_date
 
 FEED_URL = "https://www.thefreedictionary.com/_/WoD/rss.aspx"
 
@@ -63,6 +63,7 @@ def parse(xml: str, lang: str = "en") -> WordOfTheDay:
         example=example,
         source=FreeDictionary.id,
         source_url=link,
+        date=pub_date(item),
     )
 
 

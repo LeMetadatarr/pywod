@@ -25,6 +25,14 @@ def test_clean_wikitext_links_and_templates():
     assert "extensive" in out and "list" in out
 
 
+def test_clean_wikitext_keeps_nongloss_content():
+    # {{non-gloss|...}} carries the actual gloss text for senses that aren't a
+    # normal dictionary definition (idioms, phrases); it must not be dropped
+    # like the other (label/qualifier) templates.
+    out = clean_wikitext("{{lb|en|informal}} {{non-gloss|to [[cause]] a thing}}")
+    assert out == "to cause a thing"
+
+
 def test_first_or_none():
     assert first_or_none("  ") is None
     assert first_or_none("x") == "x"
