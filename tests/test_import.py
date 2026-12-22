@@ -15,9 +15,11 @@ def test_public_api():
 
 
 def test_version():
+    from importlib.metadata import version
+
     import pywod
 
-    assert pywod.__version__ == "0.0.1a1"
+    assert pywod.__version__ == version("pywod")
 
 
 def test_all_providers_registered():
