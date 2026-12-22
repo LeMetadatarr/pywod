@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.6a1](https://github.com/LeMetadatarr/pywod/tree/0.0.6a1) (2026-12-22)
+
+[Full Changelog](https://github.com/LeMetadatarr/pywod/compare/0.0.5a1...0.0.6a1)
+
+**Merged pull requests:**
+
+- fix: keep the Wordnik key out of errors [\#17](https://github.com/LeMetadatarr/pywod/pull/17) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.5a1](https://github.com/LeMetadatarr/pywod/tree/0.0.5a1) (2026-12-22)
 
 [Full Changelog](https://github.com/LeMetadatarr/pywod/compare/0.0.4a1...0.0.5a1)
