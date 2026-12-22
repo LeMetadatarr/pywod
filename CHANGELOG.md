@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.3a1](https://github.com/LeMetadatarr/pywod/tree/0.0.3a1) (2026-12-22)
+
+[Full Changelog](https://github.com/LeMetadatarr/pywod/compare/0.0.2a1...0.0.3a1)
+
+**Merged pull requests:**
+
+- fix: clean Wiktionary wikitext without pywiktionary [\#11](https://github.com/LeMetadatarr/pywod/pull/11) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.2a1](https://github.com/LeMetadatarr/pywod/tree/0.0.2a1) (2026-12-22)
 
 [Full Changelog](https://github.com/LeMetadatarr/pywod/compare/0.0.1a2...0.0.2a1)
