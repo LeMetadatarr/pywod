@@ -9,6 +9,7 @@ comment are wikitext, cleaned via :mod:`pywod._clean`.
 from __future__ import annotations
 
 import datetime as _dt
+import re
 from typing import Optional
 
 from pywod._clean import clean_wikitext, first_or_none
@@ -24,6 +25,9 @@ _POS = {
     "pron": "pronoun", "phrase": "phrase", "prov": "proverb",
     "num": "numeral", "particle": "particle", "det": "determiner",
 }
+
+# "name=value": the name holds no markup, so "{{gloss|1=x}}" is not named
+_NAMED = re.compile(r"[^=\[\]<>{}|]*=")
 
 
 def page_title(date: Optional[_dt.date] = None) -> str:
@@ -58,9 +62,9 @@ def parse(wikitext: str, *, date: Optional[_dt.date] = None) -> WordOfTheDay:
     start = wikitext.find("{{WOTD")
     body = wikitext[start + 2: wikitext.rfind("}}")] if start >= 0 else wikitext
     args = _split_template_args(body)
-    positional = [a for a in args[1:] if "=" not in a]  # drop the template name
+    positional = [a for a in args[1:] if not _NAMED.match(a)]  # 0 is the template name
     named = {a.split("=", 1)[0].strip(): a.split("=", 1)[1]
-             for a in args if "=" in a}
+             for a in args if _NAMED.match(a)}
 
     word = clean_wikitext(positional[0]) if positional else ""
     pos_code = positional[1].strip().lower() if len(positional) > 1 else ""
