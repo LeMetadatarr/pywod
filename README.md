@@ -18,7 +18,6 @@
 ```bash
 pip install pywod
 pip install pywod[stealth]      # adds curl-cffi TLS impersonation
-pip install pywod[wiktionary]   # richer wikitext cleaning via pywiktionary
 pip install pywod[test]         # adds pytest
 ```
 
@@ -72,7 +71,6 @@ variables. See [docs/transport.md](docs/transport.md).
 ## Related projects
 
 - [LeMetadatarr/unblock_requests](https://github.com/LeMetadatarr/unblock_requests): the anti-bot HTTP session `pywod.Transport` wraps.
-- [LeMetadatarr/pywiktionary](https://github.com/LeMetadatarr/pywiktionary): optional wikitext cleaner used by the `wiktionary` provider.
 
 ## Docs
 

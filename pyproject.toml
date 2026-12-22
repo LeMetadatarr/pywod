@@ -17,7 +17,6 @@ dependencies = [
 [project.optional-dependencies]
 anon = ["anon_requests"]
 stealth = ["curl-cffi"]
-wiktionary = ["pywiktionary"]
 test = ["pytest"]
 
 [project.urls]
