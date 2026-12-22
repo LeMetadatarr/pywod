@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.2a1](https://github.com/LeMetadatarr/pywod/tree/0.0.2a1) (2026-12-22)
+
+[Full Changelog](https://github.com/LeMetadatarr/pywod/compare/0.0.1a2...0.0.2a1)
+
+**Merged pull requests:**
+
+- fix\(ci\): pass only the secrets each reusable workflow declares [\#8](https://github.com/LeMetadatarr/pywod/pull/8) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.1a2](https://github.com/LeMetadatarr/pywod/tree/0.0.1a2) (2026-08-14)
 
 [Full Changelog](https://github.com/LeMetadatarr/pywod/compare/9d24e559ebca3f98bc700f206586e9a1a4325c8f...0.0.1a2)
