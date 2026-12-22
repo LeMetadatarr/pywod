@@ -29,4 +29,6 @@ version = { attr = "pywod.version.__version__" }
 include = ["pywod*"]
 
 [tool.pytest.ini_options]
+# Live tests are off by default. Run them with: pytest -m live
+addopts = "-m 'not live'"
 markers = ["live: hits a live Word-of-the-Day source (network required)"]
