@@ -11,7 +11,10 @@ source}``), ``examples[]`` (each ``{text}``), ``note`` and ``publishDate``.
 from __future__ import annotations
 
 import os
+import re
 from typing import Optional
+
+import requests
 
 from pywod._clean import first_or_none
 from pywod.models import WordOfTheDay
@@ -42,6 +45,29 @@ def parse(data: dict) -> WordOfTheDay:
     )
 
 
+def _mask(text: str) -> str:
+    return re.sub(r"(api_key=)[^&#\s'\"]*", r"\1***", text)
+
+
+def _remove_key(exc: Exception) -> None:
+    """Mask the key in the text of *exc* and in everything that it holds."""
+    exc.args = (_mask(str(exc)),)
+    # the transport errors underneath quote the URL too
+    exc.__cause__ = exc.__context__ = None
+    if not isinstance(exc, requests.RequestException):
+        return
+    sent = [exc.request]
+    if exc.response is not None:
+        for response in [exc.response, *exc.response.history]:
+            response.url = _mask(response.url or "")
+            if "location" in response.headers:
+                response.headers["location"] = _mask(response.headers["location"])
+            sent.append(response.request)
+    for request in sent:
+        if request is not None:
+            request.url = _mask(request.url or "")
+
+
 @register
 class Wordnik(Provider):
     id = "wordnik"
@@ -51,7 +77,7 @@ class Wordnik(Provider):
 
     def __init__(self, transport=None, *, api_key: Optional[str] = None) -> None:
         super().__init__(transport)
-        self.api_key = api_key or os.environ.get(ENV_KEY)
+        self.api_key = (api_key or os.environ.get(ENV_KEY, "")).strip() or None
 
     def available(self) -> bool:
         return bool(self.api_key)
@@ -60,5 +86,9 @@ class Wordnik(Provider):
         if not self.api_key:
             raise RuntimeError(
                 f"wordnik requires an API key; set ${ENV_KEY} or pass api_key=")
-        data = self.transport.get_json(API_URL, params={"api_key": self.api_key})
+        try:
+            data = self.transport.get_json(API_URL, params={"api_key": self.api_key})
+        except Exception as exc:  # the URL in the error holds the key
+            _remove_key(exc)
+            raise
         return parse(data)
