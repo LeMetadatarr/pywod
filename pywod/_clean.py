@@ -136,7 +136,7 @@ def _render_template(values: list, names: list) -> str:
         if key is None:
             position += 1
             params[position] = value.strip()
-        elif key.isdecimal():
+        elif key.isdecimal() and len(key) < 10:  # int() has a limit
             params[int(key)] = value.strip()
     first = params.get(1, "")
     if name in _NON_GLOSS or name in _FIRST_ARG:
