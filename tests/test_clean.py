@@ -1,3 +1,5 @@
+import pytest
+
 from pywod._clean import (
     clean_wikitext,
     first_or_none,
@@ -30,7 +32,22 @@ def test_clean_wikitext_keeps_nongloss_content():
     # normal dictionary definition (idioms, phrases); it must not be dropped
     # like the other (label/qualifier) templates.
     out = clean_wikitext("{{lb|en|informal}} {{non-gloss|to [[cause]] a thing}}")
-    assert out == "to cause a thing"
+    assert out == "(informal) to cause a thing"
+
+
+@pytest.mark.parametrize("name", ["non-gloss", "non-gloss definition", "n-g", "ng", "ngd"])
+def test_clean_wikitext_nongloss_names(name):
+    assert clean_wikitext("{{%s|[[indicates]] relation}}" % name) == "indicates relation"
+
+
+@pytest.mark.parametrize("wikitext, plain", [
+    ("{{lb|en|uncountable|or|in the plural}} Water.", "(uncountable, in the plural) Water."),
+    ("A {{gloss|[[river]] edge}}.", "A (river edge)."),
+    ("From {{inh|en|enm|water}}, see {{m|en|wet}}.", "From water, see wet."),
+    ("[[open#Adjective|open]] [[w:Sea]]<ref>x</ref><!-- y --> {{chemf|H2O}}", "open Sea"),
+])
+def test_clean_wikitext_plain_text(wikitext, plain):
+    assert clean_wikitext(wikitext) == plain
 
 
 def test_first_or_none():

@@ -4,8 +4,7 @@ Source: the English Wiktionary WOTD page via the MediaWiki API
 (``action=parse``, page ``Wiktionary:Word of the day/<YYYY>/<Month D>``). The
 page wikitext is a single ``{{WOTD|word|pos|definition|...|comment=etymology}}``
 template; we split its positional args and named ``comment`` out. Definition and
-comment are wikitext, cleaned via :mod:`pywod._clean` (which defers to
-``pywiktionary`` when installed).
+comment are wikitext, cleaned via :mod:`pywod._clean`.
 """
 from __future__ import annotations
 

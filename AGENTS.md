@@ -11,13 +11,11 @@ is key-gated and skipped without a key).
 ```bash
 pip install -e .
 pip install -e ".[stealth]"      # adds curl-cffi TLS impersonation
-pip install -e ".[wiktionary]"   # richer wikitext cleaning via pywiktionary
 pip install -e ".[test]"         # adds pytest
 ```
 
 Pure-Python, requires Python >= 3.8. Runtime deps: `requests`,
-`unblock_requests`. `curl-cffi` is the optional stealth backend; `pywiktionary`
-optionally sharpens the Wiktionary provider's wikitext cleaning.
+`unblock_requests`. `curl-cffi` is the optional stealth backend.
 
 ## Test
 
@@ -41,8 +39,8 @@ the only ones that touch the network; excluded by `-m "not live"`.
   `unblock_requests.CloudflareSession`; `get_text(url, params=)` for feeds/HTML,
   `get_json(url, params=)` for JSON APIs. Modes: `curl_cffi` (default) /
   `requests` / `wayback` / `flaresolverr`. Env prefix `PYWOD_`.
-- `pywod/_clean.py` — `strip_html`, `strip_ud_brackets`, `clean_wikitext`
-  (defers to `pywiktionary._clean` when installed), `normalize`, `first_or_none`.
+- `pywod/_clean.py` — `strip_html`, `strip_ud_brackets`, `clean_wikitext`,
+  `normalize`, `first_or_none`.
 - `pywod/ids.py` — `wod_id` / `id_from_wod` / `wod_to_extra` (anchor
   `"<source>:<lang>:<date>:<word>"`, keys namespaced `wod_`).
 - `pywod/dataset.py` — accumulating multilingual corpus: `collect`,

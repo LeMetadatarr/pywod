@@ -20,8 +20,10 @@ The English Wiktionary WOTD page, read through the MediaWiki API
 (`action=parse`, page `Wiktionary:Word of the day/<YYYY>/<Month D>`). The page
 is a single `{{WOTD|word|pos|definition|…|comment=etymology}}` template. The
 positional arguments give the word, POS, and definition, and the named
-`comment` gives the etymology. `pywod._clean` cleans the wikitext, and defers
-to `pywiktionary` when installed.
+`comment` gives the etymology. `pywod._clean` cleans the wikitext: it keeps the
+text of label, gloss, link, etymology and
+[non-gloss](https://en.wiktionary.org/wiki/Template:non-gloss) templates and
+drops the other templates.
 
 Populates: `word`, `part_of_speech`, `definition`, `etymology`, `date`,
 `source_url`.

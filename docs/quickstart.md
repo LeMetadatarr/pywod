@@ -8,7 +8,6 @@ of public sources and normalizes each result into one `WordOfTheDay` object.
 ```bash
 pip install pywod
 pip install pywod[stealth]      # adds curl-cffi TLS impersonation
-pip install pywod[wiktionary]   # richer wikitext cleaning via pywiktionary
 pip install pywod[test]         # adds pytest
 ```
 

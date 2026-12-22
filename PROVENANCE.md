@@ -40,7 +40,7 @@ Transparent `<wordsound>` MP3 links are not retained).
   entry" apparatus; the captured `ipa` is Merriam-Webster's respelling
   (e.g. `KOH-hort`), not strict IPA.
 - `wiktionary` definitions/etymology are cleaned from wikitext to plain text via
-  `pywod._clean` (which defers to `pywiktionary` when installed).
+  `pywod._clean`.
 - `urban_dictionary` cross-link `[brackets]` are unwrapped from the meaning.
 
 ## Reproducing

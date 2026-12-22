@@ -1,5 +1,7 @@
 """Offline provider tests — each parser is fed a recorded fixture."""
 import json
+import sys
+import types
 
 from pywod.providers import (
     free_dictionary,
@@ -8,6 +10,11 @@ from pywod.providers import (
     urban_dictionary,
     wiktionary,
     wordnik,
+)
+
+NEW_YEAR = (
+    "(informal) Used to indicate a person's intention to adopt significant personal "
+    "changes or improvements at the start of a new calendar year."
 )
 
 
@@ -82,9 +89,18 @@ def test_wiktionary_nongloss_definition_kept(wiktionary_nongloss_wikitext):
     w = wiktionary.parse(wiktionary_nongloss_wikitext)
     assert w.word == "new year, new me"
     assert w.part_of_speech == "phrase"
-    assert w.definition
-    assert "non-gloss" not in w.definition
-    assert "intention" in w.definition
+    assert w.definition == NEW_YEAR
+
+
+def test_wiktionary_ignores_module_named_pywiktionary(wiktionary_nongloss_wikitext, monkeypatch):
+    # the PyPI name "pywiktionary" belongs to another project
+    stub = types.ModuleType("pywiktionary")
+    stub._clean = types.ModuleType("pywiktionary._clean")
+    stub._clean.clean_wikitext = lambda text: "stub"
+    monkeypatch.setitem(sys.modules, "pywiktionary", stub)
+    monkeypatch.setitem(sys.modules, "pywiktionary._clean", stub._clean)
+    w = wiktionary.parse(wiktionary_nongloss_wikitext)
+    assert w.definition == NEW_YEAR
 
 
 def test_wordnik(wordnik_json):
