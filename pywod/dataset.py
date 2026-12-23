@@ -15,13 +15,17 @@ Each row is the :meth:`~pywod.models.WordOfTheDay.to_dict` payload plus an
 from __future__ import annotations
 
 import json
+import logging
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Tuple
 
 from pywod.aggregator import get_from, sources_for
 from pywod.ids import id_from_wod
 from pywod.models import WordOfTheDay
+from pywod.providers import get_provider_class
 from pywod.transport import Transport
+
+LOG = logging.getLogger(__name__)
 
 
 def to_row(wod: WordOfTheDay) -> dict:
@@ -50,7 +54,8 @@ def export_jsonl(words: Iterable[WordOfTheDay], path: str, *,
                  append: bool = True) -> int:
     """Write/append WOD rows to *path*, de-duplicating on the WOD id.
 
-    Returns the number of *new* rows written. With ``append=False`` the file is
+    A record without a word gets no row. Returns the number of *new* rows
+    written. With ``append=False`` the file is
     truncated first.
 
     Args:
@@ -62,15 +67,20 @@ def export_jsonl(words: Iterable[WordOfTheDay], path: str, *,
     out.parent.mkdir(parents=True, exist_ok=True)
     seen = _read_ids(out) if append else set()
     mode = "a" if append and out.exists() else "w"
-    n = 0
+    n = empty = 0
     with open(out, mode, encoding="utf-8") as fh:
         for wod in words:
+            if not (wod.word or "").strip():
+                empty += 1
+                continue
             row = to_row(wod)
             if row["id"] in seen:
                 continue
             seen.add(row["id"])
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
             n += 1
+    if empty:
+        LOG.warning("left out %d records without a word", empty)
     return n
 
 
@@ -80,7 +90,9 @@ def collect(langs: Iterable[str], *, sources: Optional[Iterable[str]] = None,
     """Fetch today's word for each (language, covering-source) pair.
 
     For each language, every provider that covers it (filtered by *sources* when
-    given) is queried. Failures are skipped when *skip_errors* (the default).
+    given) is queried. A source that fails is skipped with a warning when
+    *skip_errors* (the default). A source that is not available, such as one
+    without its key, is skipped without a warning.
 
     Example::
 
@@ -100,10 +112,21 @@ def collect(langs: Iterable[str], *, sources: Optional[Iterable[str]] = None,
                 continue
             seen.add(key)
             try:
-                out.append(get_from(src, lang, transport=transport))
-            except Exception:
+                wod = get_from(src, lang, transport=transport)
+                if not (wod.word or "").strip():
+                    raise RuntimeError(f"{src} gave no word for {lang!r}")
+                out.append(wod)
+            except Exception as exc:
                 if not skip_errors:
                     raise
+                error = exc
+                try:
+                    if not get_provider_class(src)(transport=transport).available():
+                        continue
+                except Exception as second:  # it cannot even be asked
+                    error = second
+                LOG.warning("no word of %s for %r: %s: %s",
+                            src, lang, type(error).__name__, error)
     return out
 
 

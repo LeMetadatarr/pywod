@@ -33,6 +33,8 @@ def parse(xml: str, lang: str = "en") -> WordOfTheDay:
     """Parse the TFD RSS feed text into today's :class:`WordOfTheDay`."""
     item = first_item(xml)
     word = strip_html(item_text(item, "title"))
+    if not word:
+        raise RuntimeError("could not locate the TheFreeDictionary word of the day")
     link = first_or_none(item_text(item, "link"))
     raw_desc = item_text(item, "description")
 

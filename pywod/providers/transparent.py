@@ -43,7 +43,9 @@ def _iso_date(mdy: str) -> str:
 
 def parse(xml: str, lang: str) -> WordOfTheDay:
     """Parse the Transparent widget XML into today's :class:`WordOfTheDay`."""
-    word = first_or_none(doc_text(xml, "word")) or ""
+    word = first_or_none(doc_text(xml, "word"))
+    if not word:
+        raise RuntimeError("could not locate the Transparent Language word of the day")
     raw_date = doc_text(xml, "date")
     return WordOfTheDay(
         word=word,

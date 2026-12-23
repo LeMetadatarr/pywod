@@ -23,7 +23,10 @@ see: providers.md
 | :--- | :--- |
 | No source covers the language | `LookupError` |
 | All sources of the language failed | `RuntimeError` |
+| `get_from`, or `word_of_the_day` with `source`: the page has no word | `RuntimeError` |
 | Unknown source id | `KeyError` |
+
+Without `source`, `word_of_the_day` logs a warning for a source that fails and tries the next one.
 
 ## `WordOfTheDay`
 

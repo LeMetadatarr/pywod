@@ -45,7 +45,7 @@ print(pywod.sources_for("fr"), len(pywod.available_languages()))
 
 ## Check the result
 
-Urban Dictionary raises an error for a page without a word. The other sources can return a record with an empty `word` for a block page or a changed page. Test `if word.word`.
+A source raises `RuntimeError` for a page without a word, such as a block page or a changed page. `word_of_the_day` then tries the next source of the language, with a warning. A source that you write must raise too.
 
 ---
 [← Prev](index.md) · [Home](index.md) · [Next →](api.md)
