@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.0.7a1](https://github.com/LeMetadatarr/pywod/tree/0.0.7a1) (2026-12-23)
+
+[Full Changelog](https://github.com/LeMetadatarr/pywod/compare/0.0.6a2...0.0.7a1)
+
+**Merged pull requests:**
+
+- docs: the time limit of a request through FlareSolverr [\#25](https://github.com/LeMetadatarr/pywod/pull/25) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: a source with no word is a failure, not an empty record [\#23](https://github.com/LeMetadatarr/pywod/pull/23) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.6a2](https://github.com/LeMetadatarr/pywod/tree/0.0.6a2) (2026-12-23)
 
 [Full Changelog](https://github.com/LeMetadatarr/pywod/compare/0.0.6a1...0.0.6a2)
