@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.9a1](https://github.com/LeMetadatarr/pywod/tree/0.0.9a1) (2026-12-23)
+
+[Full Changelog](https://github.com/LeMetadatarr/pywod/compare/0.0.8a1...0.0.9a1)
+
+**Merged pull requests:**
+
+- fix: hide the Wordnik key in the log lines of urllib3 [\#29](https://github.com/LeMetadatarr/pywod/pull/29) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.8a1](https://github.com/LeMetadatarr/pywod/tree/0.0.8a1) (2026-12-23)
 
 [Full Changelog](https://github.com/LeMetadatarr/pywod/compare/0.0.7a1...0.0.8a1)
