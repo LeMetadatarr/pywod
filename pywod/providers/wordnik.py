@@ -27,6 +27,8 @@ ENV_KEY = "WORDNIK_API_KEY"
 def parse(data: dict) -> WordOfTheDay:
     """Parse the Wordnik WOTD JSON into a :class:`WordOfTheDay`."""
     word = (data.get("word") or "").strip()
+    if not word:
+        raise RuntimeError("the Wordnik reply has no word of the day")
     defs = data.get("definitions") or []
     examples = data.get("examples") or []
     first_def = defs[0] if defs else {}
@@ -40,7 +42,7 @@ def parse(data: dict) -> WordOfTheDay:
         example=first_or_none((examples[0].get("text") if examples else "") or ""),
         etymology=first_or_none(data.get("note") or ""),
         source=Wordnik.id,
-        source_url=f"https://www.wordnik.com/words/{word}" if word else None,
+        source_url=f"https://www.wordnik.com/words/{word}",
         date=date,
     )
 

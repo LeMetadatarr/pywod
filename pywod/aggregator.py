@@ -14,11 +14,14 @@ Providers that need a key and have none are skipped during auto-selection.
 """
 from __future__ import annotations
 
+import logging
 from typing import Dict, List, Optional
 
 from pywod.models import WordOfTheDay
 from pywod.providers import get_provider_class, registry
 from pywod.transport import Transport
+
+LOG = logging.getLogger(__name__)
 
 # Preference order when auto-selecting a provider for a language. English leans
 # on the curated dictionaries first; everything else rides the multilingual
@@ -121,5 +124,6 @@ def word_of_the_day(lang: str = "en", source: Optional[str] = None, *,
             return provider.fetch(lang)
         except Exception as exc:  # try the next provider
             errors[src] = f"{type(exc).__name__}: {exc}"
+            LOG.warning("%s failed: %s", src, errors[src])
     raise RuntimeError(
         f"all providers for {lang!r} failed: {errors}")

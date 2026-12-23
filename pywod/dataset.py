@@ -50,7 +50,8 @@ def export_jsonl(words: Iterable[WordOfTheDay], path: str, *,
                  append: bool = True) -> int:
     """Write/append WOD rows to *path*, de-duplicating on the WOD id.
 
-    Returns the number of *new* rows written. With ``append=False`` the file is
+    A record without a word gets no row. Returns the number of *new* rows
+    written. With ``append=False`` the file is
     truncated first.
 
     Args:
@@ -65,6 +66,8 @@ def export_jsonl(words: Iterable[WordOfTheDay], path: str, *,
     n = 0
     with open(out, mode, encoding="utf-8") as fh:
         for wod in words:
+            if not wod.word.strip():
+                continue
             row = to_row(wod)
             if row["id"] in seen:
                 continue
@@ -100,7 +103,10 @@ def collect(langs: Iterable[str], *, sources: Optional[Iterable[str]] = None,
                 continue
             seen.add(key)
             try:
-                out.append(get_from(src, lang, transport=transport))
+                wod = get_from(src, lang, transport=transport)
+                if not wod.word.strip():
+                    raise RuntimeError(f"{src} gave no word for {lang!r}")
+                out.append(wod)
             except Exception:
                 if not skip_errors:
                     raise

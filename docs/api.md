@@ -8,7 +8,7 @@ word_of_the_day(lang: str = "en", source: str | None = None, *,
 ```
 Today's word for `lang`. With `source` set, the call defers to that provider.
 Otherwise it auto-selects the first covering, available provider in preference
-order, and tries the next on failure. It raises `LookupError` if no provider
+order, and tries the next on failure, with a warning. It raises `LookupError` if no provider
 covers `lang`, or `RuntimeError` if every covering provider failed.
 
 ```python
@@ -16,7 +16,8 @@ get_from(source: str, lang: str = "en", *,
          transport: Transport | None = None) -> WordOfTheDay
 ```
 Today's word from the named `source`. It raises `KeyError` for an unknown
-source, and propagates the provider's own errors.
+source, and propagates the provider's own errors. A source that cannot read a
+word, for example from a block page, raises `RuntimeError`.
 
 ```python
 list_sources() -> list[str]            # registered provider ids, preference order

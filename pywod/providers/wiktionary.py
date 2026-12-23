@@ -60,13 +60,15 @@ def _split_template_args(body: str):
 def parse(wikitext: str, *, date: Optional[_dt.date] = None) -> WordOfTheDay:
     """Parse the WOTD page wikitext into a :class:`WordOfTheDay`."""
     start = wikitext.find("{{WOTD")
-    body = wikitext[start + 2: wikitext.rfind("}}")] if start >= 0 else wikitext
+    body = wikitext[start + 2: wikitext.rfind("}}")] if start >= 0 else ""
     args = _split_template_args(body)
     positional = [a for a in args[1:] if not _NAMED.match(a)]  # 0 is the template name
     named = {a.split("=", 1)[0].strip(): a.split("=", 1)[1]
              for a in args if _NAMED.match(a)}
 
     word = clean_wikitext(positional[0]) if positional else ""
+    if not word:
+        raise RuntimeError("could not locate the Wiktionary word of the day")
     pos_code = positional[1].strip().lower() if len(positional) > 1 else ""
     definition = clean_wikitext(positional[2]) if len(positional) > 2 else None
     etymology = first_or_none(clean_wikitext(named.get("comment", "")))

@@ -29,9 +29,9 @@ def parse(html_text: str) -> WordOfTheDay:
     """Parse the Urban Dictionary homepage into today's :class:`WordOfTheDay`."""
     wm = _WORD.search(html_text)
     mm = _MEANING.search(html_text)
-    if not wm:
+    word = strip_ud_brackets(wm.group(1)) if wm else ""
+    if not word:
         raise RuntimeError("could not locate the Urban Dictionary word of the day")
-    word = strip_ud_brackets(wm.group(1))
     meaning = strip_ud_brackets(mm.group(1)) if mm else None
 
     defid = _DEFID.search(html_text)
