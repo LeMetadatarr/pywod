@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.10a1](https://github.com/LeMetadatarr/pywod/tree/0.0.10a1) (2026-12-23)
+
+[Full Changelog](https://github.com/LeMetadatarr/pywod/compare/0.0.9a1...0.0.10a1)
+
+**Merged pull requests:**
+
+- fix: do not raise on a log record with wrong arguments [\#31](https://github.com/LeMetadatarr/pywod/pull/31) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.9a1](https://github.com/LeMetadatarr/pywod/tree/0.0.9a1) (2026-12-23)
 
 [Full Changelog](https://github.com/LeMetadatarr/pywod/compare/0.0.8a1...0.0.9a1)
