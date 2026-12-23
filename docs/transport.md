@@ -7,7 +7,7 @@ verify: python ../.github/scripts/check_examples.py
 see: api.md
 -->
 
-`pywod.Transport` wraps one `CloudflareSession` of [unblock_requests](https://github.com/LeMetadatarr/unblock_requests). A request waits 30 seconds for a reply.
+`pywod.Transport` wraps one `CloudflareSession` of [unblock_requests](https://github.com/LeMetadatarr/unblock_requests). A direct request has a timeout of 30 seconds. A request through the FlareSolverr server has the time for one solve and 30 seconds more: 90 seconds at the start.
 
 | Mode | How a request goes out |
 | :--- | :--- |
