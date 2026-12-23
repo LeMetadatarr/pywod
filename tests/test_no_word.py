@@ -121,3 +121,40 @@ def test_a_row_without_a_word_does_not_block_the_word(tmp_path):
     lines = out.read_text(encoding="utf-8").splitlines()
     assert json.loads(lines[0]) == old  # what the user has stays
     assert json.loads(lines[1])["word"] == "agua"
+
+
+def test_collect_warns_for_each_source_that_fails(caplog, monkeypatch):
+    monkeypatch.delenv("WORDNIK_API_KEY", raising=False)
+    with caplog.at_level(logging.WARNING, logger="pywod"):
+        assert dataset.collect(["en", "es"], transport=Page(BLOCK)) == []
+    text = caplog.text
+    for source, lang in [("merriam_webster", "en"), ("free_dictionary", "en"),
+                         ("urban_dictionary", "en"), ("transparent", "es")]:
+        line, = [r.getMessage() for r in caplog.records
+                 if source in r.getMessage() and repr(lang) in r.getMessage()]
+        assert "RuntimeError" in line or "ValueError" in line or "AttributeError" in line
+    assert "wordnik" not in text  # no key: not a failure
+
+
+def test_export_warns_with_the_number_of_records_without_a_word(tmp_path, caplog):
+    records = [WordOfTheDay(word=word, language="xx", source="empty")
+               for word in ("", None, "  ", "casa")]
+    with caplog.at_level(logging.WARNING, logger="pywod"):
+        assert dataset.export_jsonl(records, str(tmp_path / "wod.jsonl")) == 1
+    line, = [r.getMessage() for r in caplog.records]
+    assert "3" in line
+
+
+def test_a_source_that_gives_none_as_the_word_is_left_out(tmp_path, caplog, monkeypatch):
+    class Nothing(Provider):
+        id = "nothing"
+        languages = ["xx"]
+
+        def fetch(self, lang="xx"):
+            return WordOfTheDay(word=None, language="xx", source="nothing")
+
+    monkeypatch.setitem(registry(), "nothing", Nothing)
+    with caplog.at_level(logging.WARNING, logger="pywod"):
+        result = dataset.build_corpus(str(tmp_path / "wod.jsonl"), ["xx"])
+    assert result == {"collected": 0, "written": 0}
+    assert "nothing" in caplog.text and "AttributeError" not in caplog.text
