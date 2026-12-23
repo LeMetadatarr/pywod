@@ -1,86 +1,82 @@
 # pywod
+<!-- agent-hint
+covers: what the package does, install, one example, links
+source: pywod/__init__.py, pywod/aggregator.py, pyproject.toml
+generated: no
+verify: python ../.github/scripts/check_examples.py
+see: docs/index.md
+-->
 
-`pywod` is a multi-language Word-of-the-Day client. One call returns today's featured word for a language. The word comes from one of several public, no-key sources. Each source is a pluggable **provider**, and every result normalizes to one `WordOfTheDay` dataclass.
-
-## Providers
-
-| id | coverage | fields |
-| --- | --- | --- |
-| `merriam_webster` | English | word, pronunciation (respelling), part of speech, definition |
-| `wiktionary` | English | word, part of speech, definition, etymology |
-| `transparent` | 100+ languages (the multilingual backbone) | word, part of speech, translation, example |
-| `free_dictionary` | English | word, part of speech, definition, example |
-| `urban_dictionary` | English slang | word, definition, example |
-| `wordnik` | English, **key-gated** (`WORDNIK_API_KEY`) | word, part of speech, definition, example, etymology |
+pywod gets the word of the day of public sites, as one `WordOfTheDay` record for each source. English has five sources without a key and one with a key. 30 other language codes use Transparent Language.
 
 ## Install
 
+Python 3.11 or later. The package is not on PyPI.
+
 ```bash
-pip install pywod
-pip install pywod[stealth]      # adds curl-cffi TLS impersonation
-pip install pywod[test]         # adds pytest
+git clone https://github.com/LeMetadatarr/pywod
+cd pywod
+uv venv
+source .venv/bin/activate
+uv pip install --prerelease=allow .
 ```
 
-## 30-second tour
+The extra `stealth` adds `curl_cffi`, for the TLS fingerprint of a browser.
+
+## Use
+
+This code sends a request to the source of each language.
+
+```py
+import pywod
+
+print(pywod.word_of_the_day("en").word)
+print(pywod.word_of_the_day("es").translation)
+```
+
+## Without the network
+
+A transport of its own gives the page. This page is made up, and nothing goes to the site.
 
 ```python
 import pywod
 
-# auto-select a provider that covers the language
-en = pywod.word_of_the_day("en")          # -> Merriam-Webster
-print(en.word, en.part_of_speech, en.ipa)
-print(en.definition)
+PAGE = "<xml><word>casa</word><wordtype>Noun</wordtype><translation>house</translation><date>01-02-2030</date></xml>"
 
-es = pywod.word_of_the_day("es")          # -> Transparent Language
-print(es.word, "=", es.translation)       # 'asistir a' = 'to attend'
-print(es.example)                          # 'Mi hijo asiste a la universidad.'
 
-# address a provider explicitly
-wk = pywod.get_from("wiktionary", "en")
-print(wk.word, wk.etymology)
+class MadeUp(pywod.Transport):
+    def get_text(self, url, **kwargs):
+        return PAGE
 
-# what is available
-pywod.list_sources()         # ['merriam_webster', 'wiktionary', 'transparent', ...]
-pywod.available_languages()  # ['ar', 'cs', 'da', 'de', 'el', 'en', 'es', 'fr', ...]
-pywod.sources_for("es")      # ['transparent']
+
+word = pywod.word_of_the_day("es", transport=MadeUp())
+print(word.word, "/", word.translation, "/", word.part_of_speech, "/", word.date)
+print(pywod.wod_id(word.source, word.language, word.date, word.word))
 ```
 
-Every record is a [`WordOfTheDay`](docs/api.md) with a `to_dict()` method.
-
-## Accumulating a corpus
-
-Run `pywod` daily over a set of languages to grow a multilingual
-Word-of-the-Day corpus. One row per `(source, lang, date, word)`, de-duplicated
-and loadable directly by Hugging Face `datasets`:
-
-```python
-from pywod import dataset
-dataset.build_corpus("wod.jsonl", ["en", "es", "fr", "pt"])
+```text
+casa / house / noun / 2030-01-02
+transparent:es:2030-01-02:casa
 ```
 
-See [docs/dataset.md](docs/dataset.md).
+## Documentation
 
-## Transport
+| Page | Content |
+| :--- | :--- |
+| [Index](docs/index.md) | The reading order |
+| [Quickstart](docs/quickstart.md) | Words by language and by source |
+| [Reference](docs/api.md) | Functions and the record |
+| [Providers](docs/providers.md) | Each source and its fields |
+| [Transport](docs/transport.md) | Modes and variables |
+| [Dataset](docs/dataset.md) | A file that grows each day |
+| [Extending](docs/extending.md) | A new source |
 
-All HTTP requests go through `pywod.Transport`, a wrapper over the org
-[`unblock_requests`](https://github.com/LeMetadatarr/unblock_requests) package's
-`CloudflareSession` (curl_cffi TLS impersonation, FlareSolverr, or Wayback
-fallback). Configure it with constructor arguments or `PYWOD_*` environment
-variables. See [docs/transport.md](docs/transport.md).
+[`examples/`](examples/) has numbered scripts. [PROVENANCE.md](PROVENANCE.md) lists the addresses and the licences of the texts.
 
-## Related projects
+## Terms
 
-- [LeMetadatarr/unblock_requests](https://github.com/LeMetadatarr/unblock_requests): the anti-bot HTTP session `pywod.Transport` wraps.
+You are responsible for the terms of each source.
 
-## Docs
+## Licence
 
-- [docs/quickstart.md](docs/quickstart.md)
-- [docs/api.md](docs/api.md): exact signatures and model fields
-- [docs/providers.md](docs/providers.md): each source and what it returns
-- [docs/transport.md](docs/transport.md)
-- [docs/dataset.md](docs/dataset.md)
-- [docs/extending.md](docs/extending.md): write a new provider
-
-## License
-
-Apache License 2.0. See [LICENSE](LICENSE).
+Apache-2.0.
