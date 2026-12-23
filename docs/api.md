@@ -1,77 +1,46 @@
-# API
+# Reference
+<!-- agent-hint
+covers: functions, WordOfTheDay, ids, errors
+source: pywod/aggregator.py, pywod/models.py, pywod/ids.py
+generated: no
+verify: python ../.github/scripts/check_examples.py
+see: providers.md
+-->
 
 ## Functions
 
-```python
-word_of_the_day(lang: str = "en", source: str | None = None, *,
-                transport: Transport | None = None) -> WordOfTheDay
-```
-Today's word for `lang`. With `source` set, the call defers to that provider.
-Otherwise it auto-selects the first covering, available provider in preference
-order, and tries the next on failure. It raises `LookupError` if no provider
-covers `lang`, or `RuntimeError` if every covering provider failed.
+| Call | Result |
+| :--- | :--- |
+| `word_of_the_day(lang="en", source=None, *, transport=None)` | `WordOfTheDay` |
+| `get_from(source, lang="en", *, transport=None)` | `WordOfTheDay` of one source. Its errors pass through |
+| `list_sources()` | source ids in the order of choice |
+| `sources_for(lang)` | ids that cover a language |
+| `available_languages()` | all language codes |
 
-```python
-get_from(source: str, lang: str = "en", *,
-         transport: Transport | None = None) -> WordOfTheDay
-```
-Today's word from the named `source`. It raises `KeyError` for an unknown
-source, and propagates the provider's own errors.
+## Errors
 
-```python
-list_sources() -> list[str]            # registered provider ids, preference order
-available_languages() -> list[str]     # sorted union of covered language codes
-sources_for(lang: str) -> list[str]    # providers covering lang, preference order
-```
+| Case | Error |
+| :--- | :--- |
+| No source covers the language | `LookupError` |
+| All sources of the language failed | `RuntimeError` |
+| Unknown source id | `KeyError` |
 
-## Model: `WordOfTheDay`
+## `WordOfTheDay`
 
-A dataclass. `to_dict()` returns a JSON-serializable dict with `None` fields
-dropped.
+| Field | Content |
+| :--- | :--- |
+| `word`, `language` | The word and its language code |
+| `part_of_speech`, `definition`, `example`, `etymology` | Text or `None` |
+| `ipa` | Pronunciation, IPA or a respelling. `pronunciation` is the same value |
+| `translation` | English meaning |
+| `source`, `source_url` | Source id and address |
+| `date` | `YYYY-MM-DD` |
 
-| field | type | notes |
-| --- | --- | --- |
-| `word` | `str` | the featured headword (in `language`) |
-| `language` | `str` | language code (`"en"`, `"es"`, `"pt"`, …) |
-| `part_of_speech` | `str \| None` | normalized POS (`"noun"`, `"verb"`, …) |
-| `definition` | `str \| None` | the gloss or meaning, plain text |
-| `example` | `str \| None` | an example sentence |
-| `ipa` | `str \| None` | pronunciation (IPA or respelling) |
-| `etymology` | `str \| None` | origin note |
-| `translation` | `str \| None` | English translation (language-learning sources) |
-| `source` | `str \| None` | provider id |
-| `source_url` | `str \| None` | canonical URL for this word |
-| `date` | `str \| None` | featured date, `"YYYY-MM-DD"` |
+`to_dict()` leaves out the fields that are `None`.
 
-`wod.pronunciation` is a read-only alias for `wod.ipa`.
+## Ids
 
-## Identity (`pywod.ids`)
-
-```python
-wod_id(source, lang, date, word) -> str   # "<source>:<lang>:<date>:<word>"
-id_from_wod(wod: WordOfTheDay) -> str
-wod_to_extra(wod: WordOfTheDay) -> dict    # wod_*-namespaced flat dict
-```
-
-## Transport
-
-```python
-Transport(*, mode=None, flaresolverr_url=None,
-          flaresolverr_timeout_ms=None, wayback_fallback=None)
-default_transport() -> Transport          # shared, env-driven
-```
-See [transport.md](transport.md).
-
-## Providers (`pywod.providers`)
-
-```python
-Provider                       # base class: id, name, languages, needs_key,
-                               #   covers(lang), available(), fetch(lang)
-register(cls)                  # class decorator, registers by id
-registry() -> dict[str, type]  # {id: class}
-get_provider_class(id) -> type
-```
-See [extending.md](extending.md).
+`wod_id(source, lang, date, word)` gives `source:lang:date:word`. `id_from_wod(record)` does that for a record. `wod_to_extra(record)` gives a flat `dict` with keys that start with `wod_`.
 
 ---
-[← Quickstart](quickstart.md) · [Home](../README.md) · [Providers →](providers.md)
+[← Prev](quickstart.md) · [Home](index.md) · [Next →](providers.md)

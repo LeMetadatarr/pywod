@@ -1,86 +1,30 @@
 # Providers
+<!-- agent-hint
+covers: the six sources, their languages and fields
+source: pywod/providers/
+generated: no
+verify: python ../.github/scripts/check_examples.py
+see: api.md
+-->
 
-Each provider wraps one Word-of-the-Day source. A provider declares its `id`,
-the `languages` it covers, and whether it `needs_key`, and implements
-`fetch(lang) -> WordOfTheDay`. Importing `pywod` registers all built-ins.
+| Id | Language | Reads | Fields besides `word` |
+| :--- | :--- | :--- | :--- |
+| `merriam_webster` | `en` | RSS feed | `part_of_speech`, `ipa` (respelling), `definition`, `date` |
+| `wiktionary` | `en` | the page of the local date, through the MediaWiki API | `part_of_speech`, `definition`, `etymology`, `date` |
+| `transparent` | 30 codes | XML for each language | `part_of_speech`, `translation`, `example`, `definition` (the example in English), `ipa` (a transliteration), `date` |
+| `free_dictionary` | `en` | RSS feed | `part_of_speech`, `definition`, `example`, `date` |
+| `urban_dictionary` | `en` | the home page | `definition`, `example` |
+| `wordnik` | `en` | JSON API | `part_of_speech`, `definition`, `example`, `etymology`, `date` |
 
-## merriam_webster: English
+A field is there when the page has it. `source_url` is the address of the word on the site; for `transparent` it is the address of the XML.
 
-RSS2 feed `https://www.merriam-webster.com/wotd/feed/rss2`. The newest
-`<item>` is today's word. `<title>` gives the headword, and the
-`<description>` HTML carries the respelling (`\KOH-hort\`, captured as `ipa`),
-the part of speech (in an `<em>`), and the definition. The provider trims
-trailing usage examples and "See the entry" apparatus from the gloss.
+The codes of `transparent` are in `pywod.providers.transparent.SLUGS`: `es fr de it pt ru zh ja ar nl pl ko tr sv fi da no cs el he hi id vi uk ro hu th fa sw tl`. `get_from("transparent", code)` also tries a code that is not in the list.
 
-Populates: `word`, `part_of_speech`, `ipa`, `definition`, `source_url`.
+The other language addresses of TheFreeDictionary give the same English word, so pywod reads only the English one.
 
-## wiktionary: English
+## Wordnik key
 
-The English Wiktionary WOTD page, read through the MediaWiki API
-(`action=parse`, page `Wiktionary:Word of the day/<YYYY>/<Month D>`). The page
-is a single `{{WOTD|word|pos|definition|…|comment=etymology}}` template. The
-positional arguments give the word, POS, and definition, and the named
-`comment` gives the etymology. `pywod._clean` cleans the wikitext: it keeps the
-text of label, gloss, link, etymology and
-[non-gloss](https://en.wiktionary.org/wiki/Template:non-gloss) templates and
-drops the other templates.
-
-Populates: `word`, `part_of_speech`, `definition`, `etymology`, `date`,
-`source_url`.
-
-## transparent: 100+ languages, the backbone
-
-Per-language widget XML at `https://wotd.transparent.com/rss/<lang>-widget.xml`.
-The document has `<word>` (foreign), `<wordtype>` (POS), `<translation>`
-(English), `<fnphrase>` (foreign example), `<enphrase>` (its English
-translation), and `<date>` (`MM-DD-YYYY`, normalized to ISO). This is a
-language-learning source: `word` is the foreign word, and `translation` is its
-meaning.
-
-Populates: `word`, `part_of_speech`, `translation`, `example`, `definition`
-(English phrase), `date`, `source_url`. Verified language codes are listed in
-`pywod.providers.transparent.SLUGS`. Unknown codes pass through as-is.
-
-## free_dictionary: English
-
-RSS feed `https://www.thefreedictionary.com/_/WoD/rss.aspx`. The
-`<description>` reads `Definition: (pos) gloss.<br/> Synonyms: …<br/> Usage:
-example`, split into `part_of_speech`, `definition`, and `example`.
-TheFreeDictionary also publishes the feed on language subdomains (`es.`,
-`de.`, …), but every subdomain serves the *same* English word, so this
-provider covers English only.
-
-Populates: `word`, `part_of_speech`, `definition`, `example`, `source_url`.
-
-## urban_dictionary: English slang
-
-The homepage `https://www.urbandictionary.com/`. The featured word of the day
-sits in a purchase form whose hidden inputs expose it directly:
-`name="word"`, `name="meaning"`, `name="defid"`. The provider unwraps
-cross-referenced terms wrapped in `[brackets]`.
-
-Populates: `word`, `definition`, `example`, `source_url` (a
-`define.php?defid=` link).
-
-## wordnik: English, key-gated
-
-JSON API `https://api.wordnik.com/v4/words.json/wordOfTheDay`, which requires
-a free API key. The provider reads the key from `WORDNIK_API_KEY`, or accepts
-it as `api_key=`. When the key is unset, the provider reports
-`available() == False` and `word_of_the_day` auto-selection skips it. Calling
-`get_from("wordnik", …)` without a key raises. The JSON carries `word`,
-`definitions[]`, `examples[]`, `note` (etymology), and `publishDate`.
-
-Populates: `word`, `part_of_speech`, `definition`, `example`, `etymology`,
-`date`, `source_url`.
-
-## Selection
-
-`word_of_the_day(lang)` walks `sources_for(lang)` in preference order
-(`merriam_webster`, `wiktionary`, `transparent`, `free_dictionary`,
-`urban_dictionary`, `wordnik`). It skips unavailable providers and falls
-through on failure. `available_languages()` is the union of every provider's
-coverage.
+Set `WORDNIK_API_KEY`, or pass `api_key=` to `pywod.providers.wordnik.Wordnik`. Without a key, the choice by language passes over Wordnik, and `get_from("wordnik")` raises `RuntimeError`. The key is masked in the errors.
 
 ---
-[← API](api.md) · [Home](../README.md) · [Transport →](transport.md)
+[← Prev](api.md) · [Home](index.md) · [Next →](transport.md)
