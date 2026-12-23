@@ -12,7 +12,7 @@ see: providers.md
 | Call | Result |
 | :--- | :--- |
 | `word_of_the_day(lang="en", source=None, *, transport=None)` | `WordOfTheDay` |
-| `get_from(source, lang="en", *, transport=None)` | `WordOfTheDay` of one source; its errors pass through |
+| `get_from(source, lang="en", *, transport=None)` | `WordOfTheDay` of one source. Its errors pass through |
 | `list_sources()` | source ids in the order of choice |
 | `sources_for(lang)` | ids that cover a language |
 | `available_languages()` | all language codes |
@@ -31,7 +31,7 @@ see: providers.md
 | :--- | :--- |
 | `word`, `language` | The word and its language code |
 | `part_of_speech`, `definition`, `example`, `etymology` | Text or `None` |
-| `ipa` | Pronunciation, IPA or a respelling; `pronunciation` is the same value |
+| `ipa` | Pronunciation, IPA or a respelling. `pronunciation` is the same value |
 | `translation` | English meaning |
 | `source`, `source_url` | Source id and address |
 | `date` | `YYYY-MM-DD` |
