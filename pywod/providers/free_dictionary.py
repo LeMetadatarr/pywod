@@ -17,7 +17,7 @@ import re
 from pywod._clean import first_or_none, strip_html
 from pywod.models import WordOfTheDay
 from pywod.providers.base import Provider, register
-from pywod.providers.feed import first_item, item_text
+from pywod.providers.feed import first_item, item_text, pub_date
 
 FEED_URL = "https://www.thefreedictionary.com/_/WoD/rss.aspx"
 
@@ -33,6 +33,8 @@ def parse(xml: str, lang: str = "en") -> WordOfTheDay:
     """Parse the TFD RSS feed text into today's :class:`WordOfTheDay`."""
     item = first_item(xml)
     word = strip_html(item_text(item, "title"))
+    if not word:
+        raise RuntimeError("could not locate the TheFreeDictionary word of the day")
     link = first_or_none(item_text(item, "link"))
     raw_desc = item_text(item, "description")
 
@@ -63,6 +65,7 @@ def parse(xml: str, lang: str = "en") -> WordOfTheDay:
         example=example,
         source=FreeDictionary.id,
         source_url=link,
+        date=pub_date(item),
     )
 
 

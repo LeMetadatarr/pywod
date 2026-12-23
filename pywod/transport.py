@@ -29,10 +29,12 @@ from typing import Any, Dict, Optional
 
 from unblock_requests import CloudflareSession
 
+from pywod.version import __version__
+
 ENV_PREFIX = "PYWOD"
 
 _USER_AGENT = (
-    "pywod/0.0.1 (TigreGotico word-of-the-day client; "
+    f"pywod/{__version__} (TigreGotico word-of-the-day client; "
     "https://github.com/TigreGotico/pywod)"
 )
 

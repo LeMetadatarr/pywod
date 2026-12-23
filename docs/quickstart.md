@@ -1,65 +1,51 @@
 # Quickstart
+<!-- agent-hint
+covers: word_of_the_day, get_from, discovery
+source: pywod/aggregator.py
+generated: no
+verify: python ../.github/scripts/check_examples.py
+see: api.md
+-->
 
-`pywod` fetches *today's* word of the day for a language from a pluggable set of
-public sources and normalises each into a single `WordOfTheDay`.
+The calls on this page that return a word send requests to the sources.
 
-## Install
-
-```bash
-pip install pywod
-pip install pywod[stealth]      # adds curl-cffi TLS impersonation
-pip install pywod[wiktionary]   # richer wikitext cleaning via pywiktionary
-pip install pywod[test]         # adds pytest
+```py
+import pywod
 ```
 
-## Today's word for a language
+## By language
+
+```py
+word = pywod.word_of_the_day("en")
+print(word.word, word.part_of_speech, word.definition)
+```
+
+The sources of a language are asked in a fixed order, and the first answer wins. A source that raises an error, or has no key, is passed over.
+
+## By source
+
+```py
+pywod.get_from("wiktionary", "en")
+pywod.word_of_the_day("en", source="urban_dictionary")
+```
+
+## What there is
 
 ```python
 import pywod
 
-en = pywod.word_of_the_day("en")     # auto-picks Merriam-Webster
-print(en.word)                        # 'cohort'
-print(en.part_of_speech)              # 'noun'
-print(en.ipa)                         # 'KOH-hort'
-print(en.definition)
+print(pywod.list_sources())
+print(pywod.sources_for("fr"), len(pywod.available_languages()))
 ```
 
-`word_of_the_day(lang, source=None)` auto-selects the first provider (in
-preference order) that covers `lang` and is available, trying the next on
-failure. Pass `source=` to force one.
-
-## A non-English language
-
-```python
-es = pywod.word_of_the_day("es")     # auto-picks Transparent Language
-print(es.word, "=", es.translation)  # 'asistir a' = 'to attend'
-print(es.example)                     # 'Mi hijo asiste a la universidad.'
-print(es.date)                        # '2026-05-29'
+```text
+['merriam_webster', 'wiktionary', 'transparent', 'free_dictionary', 'urban_dictionary', 'wordnik']
+['transparent'] 31
 ```
 
-Transparent Language is the multilingual backbone (100+ languages); it pairs the
-foreign `word` with its English `translation` and an `example` sentence.
+## Check the result
 
-## A specific source
+A source raises `RuntimeError` for a page without a word, such as a block page or a changed page. `word_of_the_day` then tries the next source of the language, with a warning. A source that you write must raise too.
 
-```python
-pywod.get_from("wiktionary", "en")        # word + etymology
-pywod.get_from("urban_dictionary", "en")  # English slang
-pywod.get_from("free_dictionary", "en")   # definition + usage example
-```
-
-## Discovery
-
-```python
-pywod.list_sources()          # registered provider ids, preference order
-pywod.available_languages()   # every covered language code
-pywod.sources_for("fr")       # providers that cover French -> ['transparent']
-```
-
-## Next
-
-- [api.md](api.md) — every function signature and model field
-- [providers.md](providers.md) — each source and the fields it populates
-- [transport.md](transport.md) — transport modes / anti-bot / Wayback
-- [dataset.md](dataset.md) — the accumulating multilingual corpus
-- [extending.md](extending.md) — add your own provider
+---
+[← Prev](index.md) · [Home](index.md) · [Next →](api.md)

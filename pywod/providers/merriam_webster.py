@@ -12,7 +12,7 @@ import re
 from pywod._clean import first_or_none, strip_html
 from pywod.models import WordOfTheDay
 from pywod.providers.base import Provider, register
-from pywod.providers.feed import first_item, item_text
+from pywod.providers.feed import first_item, item_text, pub_date
 
 FEED_URL = "https://www.merriam-webster.com/wotd/feed/rss2"
 
@@ -26,6 +26,8 @@ def parse(xml: str) -> WordOfTheDay:
     """Parse the MW RSS feed text into today's :class:`WordOfTheDay`."""
     item = first_item(xml)
     word = strip_html(item_text(item, "title"))
+    if not word:
+        raise RuntimeError("could not locate the Merriam-Webster word of the day")
     link = first_or_none(item_text(item, "link"))
     raw_desc = item_text(item, "description")
 
@@ -63,7 +65,7 @@ def parse(xml: str) -> WordOfTheDay:
         ipa=ipa,
         source=MerriamWebster.id,
         source_url=link,
-        date=None,
+        date=pub_date(item),
     )
 
 

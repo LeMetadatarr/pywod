@@ -1,45 +1,35 @@
 # Transport
+<!-- agent-hint
+covers: modes, arguments, environment variables
+source: pywod/transport.py
+generated: no
+verify: python ../.github/scripts/check_examples.py
+see: api.md
+-->
 
-Every HTTP request `pywod` makes — RSS feeds, the Transparent widget XML, the
-Wiktionary API, the Urban Dictionary homepage, the Wordnik JSON API — travels
-through `pywod.Transport`, a thin wrapper over the org
-`unblock_requests.CloudflareSession` (a drop-in `requests.Session` subclass that
-handles anti-bot challenges).
+`pywod.Transport` wraps one `CloudflareSession` of [unblock_requests](https://github.com/LeMetadatarr/unblock_requests). A direct request has a timeout of 30 seconds. A request through the FlareSolverr server has the time for one solve and 30 seconds more: 90 seconds at the start.
 
-## Modes
+| Mode | How a request goes out |
+| :--- | :--- |
+| `curl_cffi` (default) | with the TLS fingerprint of a browser when `curl_cffi` is installed, else with `requests` |
+| `requests` | with `requests` |
+| `wayback` | the last copy of the Internet Archive, not the word of today |
+| `flaresolverr` | through a FlareSolverr server |
 
-| mode | behaviour |
-| --- | --- |
-| `curl_cffi` *(default)* | live fetch with Chrome TLS impersonation when the `stealth` extra is installed, else plain `requests` |
-| `requests` | live fetch with plain `requests` |
-| `wayback` | fetch the latest Internet Archive snapshot |
-| `flaresolverr` | fetch through a FlareSolverr proxy |
-
-## Configure
-
-Constructor kwargs win over environment variables:
-
-```python
-from pywod import Transport, word_of_the_day
-
-t = Transport(mode="requests")
-word_of_the_day("en", transport=t)
-
-t = Transport(mode="wayback")                     # Internet Archive
-t = Transport(flaresolverr_url="http://host:8191")  # selects flaresolverr
+```py
+pywod.Transport(*, mode=None, flaresolverr_url=None, flaresolverr_timeout_ms=None, wayback_fallback=None)
 ```
 
-Environment fallbacks (prefix `PYWOD_`):
+Pass it as `transport=`. Without one, all calls share `default_transport()`.
 
-| variable | meaning |
-| --- | --- |
-| `PYWOD_TRANSPORT` | `requests` / `curl_cffi` / `wayback` / `flaresolverr` |
-| `PYWOD_FLARESOLVERR_URL` | FlareSolverr base URL |
-| `PYWOD_FLARESOLVERR_TIMEOUT` | per-request solve budget (ms) |
-| `PYWOD_WAYBACK_FALLBACK` | fall back to the archive on any live failure |
+| Variable | Meaning |
+| :--- | :--- |
+| `PYWOD_TRANSPORT` | Mode |
+| `PYWOD_FLARESOLVERR_URL` | Server address, which also selects `flaresolverr` |
+| `PYWOD_FLARESOLVERR_TIMEOUT` | Milliseconds, 60,000 by default |
+| `PYWOD_WAYBACK_FALLBACK` | Use the archive when the live request fails |
 
-```bash
-PYWOD_TRANSPORT=requests python -c "import pywod; print(pywod.word_of_the_day('es').word)"
-```
+An argument wins over a variable. A reply from the archive can be an old word.
 
-A shared `default_transport()` is used when no `transport=` is passed.
+---
+[← Prev](api.md) · [Home](index.md) · [Next →](dataset.md)

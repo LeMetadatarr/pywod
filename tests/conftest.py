@@ -31,6 +31,11 @@ def wiktionary_wikitext() -> str:
 
 
 @pytest.fixture
+def wiktionary_nongloss_wikitext() -> str:
+    return _read("wiktionary_nongloss.wikitext")
+
+
+@pytest.fixture
 def urban_dictionary_html() -> str:
     return _read("urban_dictionary.html")
 
