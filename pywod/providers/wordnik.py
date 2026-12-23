@@ -10,6 +10,7 @@ source}``), ``examples[]`` (each ``{text}``), ``note`` and ``publishDate``.
 """
 from __future__ import annotations
 
+import logging
 import os
 import re
 from typing import Optional
@@ -49,6 +50,20 @@ def parse(data: dict) -> WordOfTheDay:
 
 def _mask(text: str) -> str:
     return re.sub(r"(api_key=)[^&#\s'\"]*", r"\1***", text)
+
+
+class _HideKey(logging.Filter):
+    """Masks the key in the lines of urllib3 about a Wordnik request, and no other line."""
+
+    def filter(self, record):
+        message = record.getMessage()
+        if "/wordOfTheDay?api_key=" in message:
+            record.msg, record.args = _mask(message), None
+        return True
+
+
+for _name in ("urllib3.connectionpool", "urllib3.util.retry"):
+    logging.getLogger(_name).addFilter(_HideKey())
 
 
 def _remove_key(exc: Exception) -> None:
