@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.8a1](https://github.com/LeMetadatarr/pywod/tree/0.0.8a1) (2026-12-23)
+
+[Full Changelog](https://github.com/LeMetadatarr/pywod/compare/0.0.7a1...0.0.8a1)
+
+**Merged pull requests:**
+
+- fix: raise the floor of unblock\_requests to 0.4.6a1 [\#27](https://github.com/LeMetadatarr/pywod/pull/27) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.7a1](https://github.com/LeMetadatarr/pywod/tree/0.0.7a1) (2026-12-23)
 
 [Full Changelog](https://github.com/LeMetadatarr/pywod/compare/0.0.6a2...0.0.7a1)
