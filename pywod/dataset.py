@@ -119,9 +119,14 @@ def collect(langs: Iterable[str], *, sources: Optional[Iterable[str]] = None,
             except Exception as exc:
                 if not skip_errors:
                     raise
-                if get_provider_class(src)(transport=transport).available():
-                    LOG.warning("no word of %s for %r: %s: %s",
-                                src, lang, type(exc).__name__, exc)
+                error = exc
+                try:
+                    if not get_provider_class(src)(transport=transport).available():
+                        continue
+                except Exception as second:  # it cannot even be asked
+                    error = second
+                LOG.warning("no word of %s for %r: %s: %s",
+                            src, lang, type(error).__name__, error)
     return out
 
 
