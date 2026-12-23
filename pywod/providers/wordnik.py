@@ -56,7 +56,10 @@ class _HideKey(logging.Filter):
     """Masks the key in the lines of urllib3 about a Wordnik request, and no other line."""
 
     def filter(self, record):
-        message = record.getMessage()
+        try:
+            message = record.getMessage()
+        except Exception:  # a foreign record with wrong arguments: logging reports it
+            return True
         if "/wordOfTheDay?api_key=" in message:
             record.msg, record.args = _mask(message), None
         return True
