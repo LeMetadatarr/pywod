@@ -45,7 +45,7 @@ print(pywod.sources_for("fr"), len(pywod.available_languages()))
 
 ## Check the result
 
-Only Urban Dictionary raises an error for a page without a word. The other sources can return a record with an empty `word` for a block page or a changed page. Test `if word.word`.
+Urban Dictionary raises an error for a page without a word. The other sources can return a record with an empty `word` for a block page or a changed page. Test `if word.word`.
 
 ---
 [← Prev](index.md) · [Home](index.md) · [Next →](api.md)

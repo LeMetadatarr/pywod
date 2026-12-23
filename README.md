@@ -7,7 +7,7 @@ verify: python ../.github/scripts/check_examples.py
 see: docs/index.md
 -->
 
-pywod gets the word of the day of public sites, as one `WordOfTheDay` record for each source. English has five sources without a key and one with a key. 30 other language codes use Transparent Language.
+pywod gets the word of the day of public sites, as one `WordOfTheDay` record for each source. English has four sources without a key and one with a key. 30 other language codes use Transparent Language.
 
 ## Install
 

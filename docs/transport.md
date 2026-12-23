@@ -17,7 +17,7 @@ see: api.md
 | `flaresolverr` | through a FlareSolverr server |
 
 ```py
-pywod.Transport(mode=None, flaresolverr_url=None, flaresolverr_timeout_ms=None, wayback_fallback=None)
+pywod.Transport(*, mode=None, flaresolverr_url=None, flaresolverr_timeout_ms=None, wayback_fallback=None)
 ```
 
 Pass it as `transport=`. Without one, all calls share `default_transport()`.

@@ -19,9 +19,9 @@ dataset.build_corpus("wod.jsonl", ["en", "es"])
 
 | Call | Effect |
 | :--- | :--- |
-| `collect(langs, sources=None, transport=None, skip_errors=True)` | One request for each language and source. A failed one is left out |
-| `export_jsonl(records, path, append=True)` | Adds the rows with a new id and returns their number. `append=False` overwrites the file |
-| `build_corpus(path, langs, sources=None, transport=None)` | Both, and returns `{"collected": n, "written": m}` |
+| `collect(langs, *, sources=None, transport=None, skip_errors=True)` | One request for each language and source. A failed one is left out |
+| `export_jsonl(records, path, *, append=True)` | Adds the rows with a new id and returns their number. `append=False` overwrites the file |
+| `build_corpus(path, langs, *, sources=None, transport=None)` | Both, and returns `{"collected": n, "written": m}` |
 
 A row is `to_dict()` plus `id`. A second run for the same words adds nothing. Urban Dictionary gives no date, so a word of it is kept one time.
 

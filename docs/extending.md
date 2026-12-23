@@ -27,6 +27,7 @@ print(word_of_the_day("xx").word)
 made up
 ```
 
+- `languages = ["*"]` covers any language.
 - Read pages with `self.transport.get_text()` or `get_json()`.
 - Keep the parser a function of the text, and test it with a saved page in `tests/fixtures/`.
 - Set `source`, `source_url` and, when the source has one, `date`.
