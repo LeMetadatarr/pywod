@@ -158,3 +158,31 @@ def test_a_source_that_gives_none_as_the_word_is_left_out(tmp_path, caplog, monk
         result = dataset.build_corpus(str(tmp_path / "wod.jsonl"), ["xx"])
     assert result == {"collected": 0, "written": 0}
     assert "nothing" in caplog.text and "AttributeError" not in caplog.text
+
+
+@pytest.mark.parametrize("breaks, error", [("__init__", RuntimeError), ("available", OSError)])
+def test_a_source_that_cannot_be_asked_does_not_lose_the_others(caplog, monkeypatch, breaks, error):
+    class Good(Provider):
+        id = "a_good"
+        languages = ["xx"]
+
+        def fetch(self, lang="xx"):
+            return WordOfTheDay(word="casa", language="xx", source="a_good")
+
+    class Broken(Provider):
+        id = "b_broken"
+        languages = ["xx"]
+
+        def fetch(self, lang="xx"):
+            raise RuntimeError("down")
+
+    def fail(self, *args, **kwargs):
+        raise error("no config")
+
+    monkeypatch.setattr(Broken, breaks, fail)
+    monkeypatch.setitem(registry(), "a_good", Good)
+    monkeypatch.setitem(registry(), "b_broken", Broken)
+    with caplog.at_level(logging.WARNING, logger="pywod"):
+        assert [wod.word for wod in dataset.collect(["xx"])] == ["casa"]
+    line, = [r.getMessage() for r in caplog.records]
+    assert "b_broken" in line and "no config" in line
